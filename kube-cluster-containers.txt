@@ -1,0 +1,5 @@
+CONTAINER ID   IMAGE                  COMMAND                  CREATED              STATUS              PORTS                       NAMES
+ee6405bb03fc   kindest/node:v1.37.0   "/usr/local/bin/entr…"   About a minute ago   Up About a minute   127.0.0.1:62350->6443/tcp   kind-control-plane
+2324cd816510   kindest/node:v1.37.0   "/usr/local/bin/entr…"   About a minute ago   Up About a minute                               kind-worker
+539409edc43f   kindest/node:v1.37.0   "/usr/local/bin/entr…"   About a minute ago   Up About a minute                               kind-worker2
+7864766baf13   kindest/node:v1.37.0   "/usr/local/bin/entr…"   About a minute ago   Up About a minute                               kind-worker3
