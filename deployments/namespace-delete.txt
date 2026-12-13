@@ -1,0 +1,53 @@
+~/Desktop/Sample10/deployments main*
+❯ kubectl delete pods -l app=nginx -n stage
+pod "nginx-deployment-54fd4d6d4c-jvdfb" deleted from stage namespace
+pod "nginx-deployment-54fd4d6d4c-ms7nz" deleted from stage namespace
+pod "nginx-deployment-54fd4d6d4c-qhdqw" deleted from stage namespace
+pod "nginx-deployment-54fd4d6d4c-s6kq9" deleted from stage namespace
+pod "nginx-deployment-54fd4d6d4c-w99hs" deleted from stage namespace
+
+~/Desktop/Sample10/deployments main*
+❯ k get pods -o wide -A | rg nginx                 
+production           nginx-deployment-54fd4d6d4c-cp6g4            1/1     Running   0          2m7s   10.244.1.9    kind-worker3         <none>           <none>
+production           nginx-deployment-54fd4d6d4c-jrr8f            1/1     Running   0          2m7s   10.244.2.8    kind-worker2         <none>           <none>
+production           nginx-deployment-54fd4d6d4c-wjjmm            1/1     Running   0          2m7s   10.244.3.8    kind-worker          <none>           <none>
+stage                nginx-deployment-54fd4d6d4c-7k4d6            1/1     Running   0          12s    10.244.1.11   kind-worker3         <none>           <none>
+stage                nginx-deployment-54fd4d6d4c-8ptjw            1/1     Running   0          12s    10.244.2.10   kind-worker2         <none>           <none>
+stage                nginx-deployment-54fd4d6d4c-fq29r            1/1     Running   0          12s    10.244.3.9    kind-worker          <none>           <none>
+stage                nginx-deployment-54fd4d6d4c-jwcdv            1/1     Running   0          12s    10.244.2.9    kind-worker2         <none>           <none>
+stage                nginx-deployment-54fd4d6d4c-qsgrl            1/1     Running   0          12s    10.244.1.10   kind-worker3         <none>           <none>
+
+~/Desktop/Sample10/deployments main*
+❯ k delete deploy/nginx-deployment -n stage 
+deployment.apps "nginx-deployment" deleted from stage namespace
+
+~/Desktop/Sample10/deployments main*
+❯ k get pods -n stage 
+No resources found in stage namespace.
+
+~/Desktop/Sample10/deployments main*
+❯ k delete ns stage
+namespace "stage" deleted
+
+~/Desktop/Sample10/deployments main* 6s
+❯ k delete ns production
+namespace "production" deleted
+k get ns
+
+~/Desktop/Sample10/deployments main* 11s
+❯ k get ns
+NAME                 STATUS   AGE
+default              Active   44m
+kube-node-lease      Active   44m
+kube-public          Active   44m
+kube-system          Active   44m
+local-path-storage   Active   44m
+
+~/Desktop/Sample10/deployments main*
+❯ k get deploy -n stage
+No resources found in stage namespace.
+
+~/Desktop/Sample10/deployments main*
+❯ k get deploy -n production
+No resources found in production namespace.
+
