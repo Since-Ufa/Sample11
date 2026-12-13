@@ -1,0 +1,267 @@
+~/Desktop/Sample10/deployments main
+❯ k get pods -n stage
+
+NAME                                READY   STATUS    RESTARTS   AGE
+nginx-deployment-54fd4d6d4c-67xlb   1/1     Running   0          6m10s
+nginx-deployment-54fd4d6d4c-c9w7z   1/1     Running   0          6m10s
+nginx-deployment-54fd4d6d4c-jp87l   1/1     Running   0          6m10s
+
+~/Desktop/Sample10/deployments main
+❯ k delete pod nginx-deployment-54fd4d6d4c-67xlb   
+Error from server (NotFound): pods "nginx-deployment-54fd4d6d4c-67xlb" not found
+
+~/Desktop/Sample10/deployments main
+❯ k delete pod nginx-deployment-54fd4d6d4c-67xlb   
+Error from server (NotFound): pods "nginx-deployment-54fd4d6d4c-67xlb" not found
+
+~/Desktop/Sample10/deployments main
+❯ k delete pod nginx-deployment-54fd4d6d4c-67xlb -n stage
+pod "nginx-deployment-54fd4d6d4c-67xlb" deleted from stage namespace
+
+~/Desktop/Sample10/deployments main
+❯ k get pods -n stage                                    
+
+NAME                                READY   STATUS    RESTARTS   AGE
+nginx-deployment-54fd4d6d4c-c9w7z   1/1     Running   0          6m40s
+nginx-deployment-54fd4d6d4c-jp87l   1/1     Running   0          6m40s
+nginx-deployment-54fd4d6d4c-pvpv9   1/1     Running   0          3s
+
+~/Desktop/Sample10/deployments main
+❯ k set image deployment/nginx-deployment busybox=busybox nginx=nginx:1.14.3
+Error from server (NotFound): deployments.apps "nginx-deployment" not found
+
+~/Desktop/Sample10/deployments main
+❯ k set image deployment/nginx-deployment -n stage nginx=nginx:1.14.3 
+deployment.apps/nginx-deployment image updated
+
+~/Desktop/Sample10/deployments main
+❯ k get pods -n stage
+NAME                                READY   STATUS             RESTARTS   AGE
+nginx-deployment-54fd4d6d4c-c9w7z   1/1     Running            0          8m53s
+nginx-deployment-54fd4d6d4c-jp87l   1/1     Running            0          8m53s
+nginx-deployment-54fd4d6d4c-pvpv9   1/1     Running            0          2m16s
+nginx-deployment-76d689db44-98j55   0/1     ImagePullBackOff   0          14s
+
+~/Desktop/Sample10/deployments main
+❯ k set image deployment/nginx-deployment -n stage nginx=nginx:1.9.1 
+deployment.apps/nginx-deployment image updated
+
+~/Desktop/Sample10/deployments main
+❯ k get pods -n stage                                                
+NAME                                READY   STATUS         RESTARTS   AGE
+nginx-deployment-54fd4d6d4c-c9w7z   1/1     Running        0          9m9s
+nginx-deployment-54fd4d6d4c-jp87l   1/1     Running        0          9m9s
+nginx-deployment-54fd4d6d4c-pvpv9   1/1     Running        0          2m32s
+nginx-deployment-6596694446-djz6t   0/1     ErrImagePull   0          3s
+
+~/Desktop/Sample10/deployments main
+❯ k describe pod nginx-deployment-6596694446-djz6t -n stage
+Name:             nginx-deployment-6596694446-djz6t
+Namespace:        stage
+Priority:         0
+Service Account:  default
+Node:             kind-worker/172.18.0.5
+Start Time:       Mon, 14 Dec 2026 00:37:04 +0300
+Labels:           app=nginx
+                  pod-template-hash=6596694446
+Annotations:      <none>
+Status:           Pending
+IP:               10.244.3.4
+IPs:
+  IP:           10.244.3.4
+Controlled By:  ReplicaSet/nginx-deployment-6596694446
+Containers:
+  nginx:
+    Container ID:   
+    Image:          nginx:1.9.1
+    Image ID:       
+    Port:           80/TCP
+    Host Port:      0/TCP
+    State:          Waiting
+      Reason:       ImagePullBackOff
+    Ready:          False
+    Restart Count:  0
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-jdj6q (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-jdj6q:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                From               Message
+  ----     ------     ----               ----               -------
+  Normal   Scheduled  26s                default-scheduler  Successfully assigned stage/nginx-deployment-6596694446-djz6t to kind-worker
+  Normal   BackOff    24s                kubelet            spec.containers{nginx}: Back-off pulling image "nginx:1.9.1"
+  Warning  Failed     24s                kubelet            spec.containers{nginx}: Error: ImagePullBackOff
+  Normal   Pulling    11s (x2 over 25s)  kubelet            spec.containers{nginx}: Pulling image "nginx:1.9.1"
+  Warning  Failed     10s (x2 over 25s)  kubelet            spec.containers{nginx}: Failed to pull image "nginx:1.9.1": rpc error: code = Unimplemented desc = failed to pull and unpack image "docker.io/library/nginx:1.9.1": not implemented: media type "application/vnd.docker.distribution.manifest.v1+prettyjws" is no longer supported since containerd v2.1, please rebuild the image as "application/vnd.docker.distribution.manifest.v2+json" or "application/vnd.oci.image.manifest.v1+json"
+  Warning  Failed     10s (x2 over 25s)  kubelet            spec.containers{nginx}: Error: ErrImagePull
+
+~/Desktop/Sample10/deployments main
+❯ k set image deployment/nginx-deployment -n stage nginx=nginx:1.14.0
+deployment.apps/nginx-deployment image updated
+
+~/Desktop/Sample10/deployments main
+❯ k get pods -n stage                                      
+NAME                                READY   STATUS              RESTARTS   AGE
+nginx-deployment-54fd4d6d4c-c9w7z   1/1     Running             0          9m42s
+nginx-deployment-54fd4d6d4c-jp87l   1/1     Running             0          9m42s
+nginx-deployment-54fd4d6d4c-pvpv9   1/1     Running             0          3m5s
+nginx-deployment-5cc69c75fc-phvfm   0/1     ContainerCreating   0          2s
+
+~/Desktop/Sample10/deployments main
+❯ k get pods -n stage
+NAME                                READY   STATUS              RESTARTS   AGE
+nginx-deployment-54fd4d6d4c-c9w7z   1/1     Running             0          9m47s
+nginx-deployment-54fd4d6d4c-jp87l   1/1     Running             0          9m47s
+nginx-deployment-54fd4d6d4c-pvpv9   1/1     Running             0          3m10s
+nginx-deployment-5cc69c75fc-phvfm   0/1     ContainerCreating   0          7s
+
+~/Desktop/Sample10/deployments main
+❯ k get pods -n stage
+NAME                                READY   STATUS              RESTARTS   AGE
+nginx-deployment-54fd4d6d4c-c9w7z   1/1     Running             0          9m52s
+nginx-deployment-54fd4d6d4c-pvpv9   1/1     Running             0          3m15s
+nginx-deployment-5cc69c75fc-7pl78   0/1     ContainerCreating   0          3s
+nginx-deployment-5cc69c75fc-phvfm   1/1     Running             0          12s
+
+~/Desktop/Sample10/deployments main
+❯ k get pods -n stage
+NAME                                READY   STATUS              RESTARTS   AGE
+nginx-deployment-54fd4d6d4c-c9w7z   1/1     Running             0          9m54s
+nginx-deployment-54fd4d6d4c-pvpv9   1/1     Running             0          3m17s
+nginx-deployment-5cc69c75fc-7pl78   0/1     ContainerCreating   0          5s
+nginx-deployment-5cc69c75fc-phvfm   1/1     Running             0          14s
+
+~/Desktop/Sample10/deployments main
+❯ k get pods -n stage
+NAME                                READY   STATUS              RESTARTS   AGE
+nginx-deployment-54fd4d6d4c-c9w7z   1/1     Running             0          9m55s
+nginx-deployment-54fd4d6d4c-pvpv9   1/1     Running             0          3m18s
+nginx-deployment-5cc69c75fc-7pl78   0/1     ContainerCreating   0          6s
+nginx-deployment-5cc69c75fc-phvfm   1/1     Running             0          15s
+
+~/Desktop/Sample10/deployments main
+❯ k get pods -n stage
+NAME                                READY   STATUS              RESTARTS   AGE
+nginx-deployment-54fd4d6d4c-c9w7z   1/1     Running             0          9m57s
+nginx-deployment-54fd4d6d4c-pvpv9   1/1     Running             0          3m20s
+nginx-deployment-5cc69c75fc-7pl78   0/1     ContainerCreating   0          8s
+nginx-deployment-5cc69c75fc-phvfm   1/1     Running             0          17s
+
+~/Desktop/Sample10/deployments main
+❯ k get pods -n stage
+NAME                                READY   STATUS              RESTARTS   AGE
+nginx-deployment-54fd4d6d4c-pvpv9   1/1     Running             0          3m24s
+nginx-deployment-5cc69c75fc-7pl78   1/1     Running             0          12s
+nginx-deployment-5cc69c75fc-dbn82   0/1     ContainerCreating   0          4s
+nginx-deployment-5cc69c75fc-phvfm   1/1     Running             0          21s
+
+~/Desktop/Sample10/deployments main
+❯ k get pods -n stage
+NAME                                READY   STATUS    RESTARTS   AGE
+nginx-deployment-5cc69c75fc-7pl78   1/1     Running   0          19s
+nginx-deployment-5cc69c75fc-dbn82   1/1     Running   0          11s
+nginx-deployment-5cc69c75fc-phvfm   1/1     Running   0          28s
+
+~/Desktop/Sample10/deployments main
+❯ kubectl rollout history deploy/nginx-deploymnet -n stage
+Error from server (NotFound): deployments.apps "nginx-deploymnet" not found
+
+~/Desktop/Sample10/deployments main
+❯ kubectl rollout history deploy/nginx-deployment -n stage
+deployment.apps/nginx-deployment 
+REVISION  CHANGE-CAUSE
+1         <none>
+2         <none>
+3         <none>
+4         <none>
+
+
+~/Desktop/Sample10/deployments main
+❯ kubectl rollout undo deploy/nginx-deployment -n stage --to-revision=1
+Warning: resource deployments/nginx-deployment was previously managed with 'kubectl apply'. Rolling back will not update the kubectl.kubernetes.io/last-applied-configuration annotation, which may cause unexpected behavior on future 'kubectl apply' operations. Consider using 'kubectl apply' with your previous configuration file instead.
+deployment.apps/nginx-deployment rolled back
+
+~/Desktop/Sample10/deployments main
+❯ k get pods -n stage 
+NAME                                READY   STATUS    RESTARTS   AGE
+nginx-deployment-54fd4d6d4c-h8p6r   1/1     Running   0          11s
+nginx-deployment-54fd4d6d4c-l7jr4   1/1     Running   0          12s
+nginx-deployment-54fd4d6d4c-s6kq9   1/1     Running   0          11s
+
+~/Desktop/Sample10/deployments main
+❯ describe pods nginx-deployment-54fd4d6d4c-h8p6r -n stage
+zsh: command not found: describe
+
+~/Desktop/Sample10/deployments main
+❯ k describe pods nginx-deployment-54fd4d6d4c-h8p6r -n stage
+Name:             nginx-deployment-54fd4d6d4c-h8p6r
+Namespace:        stage
+Priority:         0
+Service Account:  default
+Node:             kind-worker2/172.18.0.2
+Start Time:       Mon, 14 Dec 2026 00:40:40 +0300
+Labels:           app=nginx
+                  pod-template-hash=54fd4d6d4c
+Annotations:      <none>
+Status:           Running
+IP:               10.244.2.5
+IPs:
+  IP:           10.244.2.5
+Controlled By:  ReplicaSet/nginx-deployment-54fd4d6d4c
+Containers:
+  nginx:
+    Container ID:   containerd://3f8ff7c803361a13e30080b346ae134e2afba76ab512f66bc14fdb60faff2771
+    Image:          nginx:1.14.2
+    Image ID:       docker.io/library/nginx@sha256:f7988fb6c02e0ce69257d9bd9cf37ae20a60f1df7563c3a2a6abe24160306b8d
+    Port:           80/TCP
+    Host Port:      0/TCP
+    State:          Running
+      Started:      Mon, 14 Dec 2026 00:40:40 +0300
+    Ready:          True
+    Restart Count:  0
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-vq67j (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-vq67j:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age   From               Message
+  ----    ------     ----  ----               -------
+  Normal  Scheduled  31s   default-scheduler  Successfully assigned stage/nginx-deployment-54fd4d6d4c-h8p6r to kind-worker2
+  Normal  Pulled     31s   kubelet            spec.containers{nginx}: Container image "nginx:1.14.2" already present on machine and can be accessed by the pod
+  Normal  Created    31s   kubelet            spec.containers{nginx}: Container created
+  Normal  Started    31s   kubelet            spec.containers{nginx}: Container started
+
